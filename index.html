@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mere Yaar Ke Liye | 2026 Interactive</title>
+    
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Plus+Jakarta+Sans:wght@200;300;500;800&family=Rozha+One&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-black: #080808;
+            --accent-gold: #d4af37;
+            --soft-white: #e0e0e0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--soft-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* 2026 Custom Cursor */
+        #cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+
+        #cursor-blur {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+            opacity: 0.3;
+        }
+
+        /* Background Noise Texture */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Typography */
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .hindi-font {
+            font-family: 'Rozha One', serif;
+        }
+
+        .title-large {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            line-height: 0.9;
+            color: var(--accent-gold);
+            opacity: 0;
+        }
+
+        .shayeri-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            max-width: 700px;
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .shayeri-text {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .translation {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+        }
+
+        /* Interactive Heart */
+        .heart-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .main-heart {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .main-heart:hover {
+            transform: scale(1.2);
+        }
+
+        .reveal-msg {
+            display: none;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            opacity: 0.5;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+    <div class="noise"></div>
+
+    <!-- Section 1: Intro -->
+    <section id="hero">
+        <div>
+            <p class="serif" style="font-size: 1.5rem; margin-bottom: 1rem;">To my partner in crime...</p>
+            <h1 class="title-large" id="main-title">MERE <br> YAAR.</h1>
+        </div>
+        <div class="scroll-hint">Scroll down for a journey</div>
+    </section>
+
+    <!-- Section 2: The Vibe -->
+    <section id="vibe">
+        <div class="shayeri-card" id="card1">
+            <p class="shayeri-text hindi-font">"Log kehte hain ki dosti ek ehsaas hai,<br>Main kehta hoon dosti tera saath hai."</p>
+            <p class="translation">In a world of noise, you are my favorite vibe.</p>
+        </div>
+    </section>
+
+    <!-- Section 3: The Reality -->
+    <section id="reality">
+        <div class="shayeri-card" id="card2">
+            <h2 class="serif" style="margin-bottom: 1rem;">Tu mere Bestie nahi...</h2>
+            <p style="font-size: 1.4rem; font-weight: 300;">Tu mera woh safe space hai jahan mujhe filter ki zaroorat nahi padti. From cringe memes to deep talks, you've seen it all.</p>
+        </div>
+    </section>
+
+    <!-- Section 4: Another Shayari -->
+    <section id="shayeri-2">
+        <div class="shayeri-card" id="card3">
+            <p class="shayeri-text hindi-font">"Milna aur bichadna toh kismat ka khel hai,<br>Par tujhse dosti hona, upar wale ka mail hai."</p>
+            <p class="translation">Truly, some bonds are written in the stars.</p>
+        </div>
+    </section>
+
+    <!-- Section 5: The Interaction -->
+    <section id="final">
+        <div class="heart-container" onclick="revealFinal()">
+            <div class="main-heart" id="heart-icon">✨</div>
+            <p id="click-hint" style="margin-top: 1rem; color: var(--accent-gold);">Tap to reveal my final word</p>
+            
+            <div id="final-message" class="reveal-msg">
+                <p class="shayeri-text">Thank you for being the 'Best' in Best Friend.<br>
+                <span class="serif" style="color: var(--accent-gold);">Hamesha aise hi pagal rehna!</span></p>
+                <p style="margin-top: 20px; font-weight: 200; font-size: 0.9rem;">— 2026 & Forever —</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const blur = document.getElementById('cursor-blur');
+        
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {x: e.clientX, y: e.clientY, duration: 0});
+            gsap.to(blur, {x: e.clientX - 14, y: e.clientY - 14, duration: 0.15});
+        });
+
+        // Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        gsap.to("#main-title", {
+            opacity: 1,
+            y: -20,
+            duration: 1.5,
+            ease: "power4.out",
+            delay: 0.5
+        });
+
+        // Card Scroll Animations
+        const cards = ['#card1', '#card2', '#card3'];
+        cards.forEach((card) => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play reverse play reverse"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+        });
+
+        // Final Reveal Function
+        function revealFinal() {
+            document.getElementById('heart-icon').innerHTML = '❤️';
+            document.getElementById('heart-icon').style.transform = 'scale(1.5)';
+            document.getElementById('click-hint').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+            
+            // Celebration effect
+            for(let i=0; i<15; i++) {
+                createSparkle();
+            }
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = '50%';
+            sparkle.style.top = '50%';
+            sparkle.style.fontSize = '20px';
+            sparkle.style.pointerEvents = 'none';
+            document.querySelector('.heart-container').appendChild(sparkle);
+
+            const destinationX = (Math.random() - 0.5) * 400;
+            const destinationY = (Math.random() - 0.5) * 400;
+
+            gsap.to(sparkle, {
+                x: destinationX,
+                y: destinationY,
+                opacity: 0,
+                duration: 2,
+                onComplete: () => sparkle.remove()
+            });
+        }
+    </script>
+</body>
+</html>
